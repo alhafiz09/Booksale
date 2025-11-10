@@ -10,6 +10,10 @@ class GenreController extends Controller
      public function index() {
       $genres = Genre::all();
 
-        return view('genres', ['genres' => $genres]);
+        return response()->json([
+          "success" => true,
+          "messege" => "Get all resourse",
+          "data" => $genres
+        ], 200);
      }
 }
