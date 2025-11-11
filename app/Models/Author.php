@@ -9,15 +9,8 @@ class Author extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'bio',
-        'birth_date',
-    ];
+    protected $table = 'books';
 
     // hubungan ke Book (satu penulis bisa punya banyak buku)
-    public function books()
-    {
-        return $this->hasMany(Book::class);
-    }
+    protected $fillable = ['name', 'bio', 'birth_date'];
 }
