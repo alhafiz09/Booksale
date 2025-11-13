@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
          Schema::create('authors', function (Blueprint $table) {
-            $table->id(); // otomatis BIGINT UNSIGNED
-            $table->string('name'); // nama penulis
-            $table->text('bio')->nullable(); // biografi singkat
-            $table->date('birth_date')->nullable(); // tanggal lahir (opsional)
+            $table->id(); 
+            $table->string('name'); 
+            $table->text('bio')->nullable();
+            $table->date('birth_date')->nullable(); 
             $table->timestamps();
         });
     }

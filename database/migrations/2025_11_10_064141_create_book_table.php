@@ -10,12 +10,12 @@ return new class extends Migration {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('description')->nullable();
+            $table->text('description');//->nullable();
             // simpan nama penulis langsung tanpa FK
-            $table->string('author_name')->nullable();
-            $table->integer('price')->default(0);
-            $table->integer('stock')->default(0);
-            $table->string('cover_photo')->nullable();
+            $table->string('author_id');//->nullable();
+            $table->integer('price');//->default(0);
+            $table->integer('stock');//->default(0);
+            $table->string('cover_photo');//->nullable();
             $table->timestamps();
         });
     }

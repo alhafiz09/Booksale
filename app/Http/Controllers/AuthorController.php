@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Author;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
-use Faker\Guesser\Name;
+use Illuminate\Support\Facades\Storage;
 
 
 class AuthorController extends Controller
@@ -55,4 +55,72 @@ class AuthorController extends Controller
             'data'    => $author
           ]);
         }
+        public function show(string $id) {
+               $author = Author::find($id);
+
+               if(!$author) {
+                    return response()->json([
+                         'success' => false,
+                         'message' => 'resource not found',
+                         'data'    => $author
+                    ], 200);
+               }
+
+               return response()->json([
+                    'success' => true,
+                    'massage' => 'Get detail resource',
+                    'data'    => $author
+               ]);
+
+          }
+
+          public function update(Request $request, $id)
+    {
+        $author = Author::find($id);
+        if (!$author) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Author not found'
+            ], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'name'       => 'sometimes|required|string|max:191',
+            'bio'        => 'nullable|string',
+            'birth_date' => 'nullable|date',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()
+            ], 422);
+        }
+
+        $author->update($request->only(['name','bio','birth_date']));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Author updated',
+            'data' => $author
+        ]);
+    }
+
+    public function destroy($id)
+    {
+        $author = Author::find($id);
+        if (!$author) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Author not found'
+            ], 404);
+        }
+
+        $author->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Author deleted'
+        ]);
+    }
 }

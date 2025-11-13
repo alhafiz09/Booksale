@@ -11,6 +11,5 @@ class Author extends Model
 
     protected $table = 'books';
 
-    // hubungan ke Book (satu penulis bisa punya banyak buku)
     protected $fillable = ['name', 'bio', 'birth_date'];
 }
