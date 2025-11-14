@@ -37,7 +37,7 @@ class BookController extends Controller
                     'price'       => 'required|numeric',
                     'stock'       => 'required|integer',
                     'cover_photo' => 'required|image|mimes:jpeg,jpg,png|max:5120',
-                    'author_id'   => 'required',
+                    'author_name'   => 'required',
 
                ]);
 
@@ -50,17 +50,17 @@ class BookController extends Controller
                }
                //3. uploud image
                $image = $request->file('cover_photo');
-               $image->store('book', 'public');
+               $image->store('books', 'public'); // gunakan folder 'books'
 
 
                //4. insert data
-               $book = Book::created([ 
+               $book = Book::create([ 
                     'title'       => $request->title,
                     'description' => $request->description,
                     'price'       => $request->price,
                     'stock'       => $request->stock,
                     'cover_photo' => $image->hashName(),
-                    'author_id'   => $request->author_id,
+                    'author_name'   => $request->author_name,
                ]);
 
                //5. respose
@@ -110,7 +110,7 @@ class BookController extends Controller
                     'price'       => 'required|numeric',
                     'stock'       => 'required|integer',
                     'cover_photo' => 'nullabel|image|mimes:jpeg,jpg,png|max:5120',
-                    'author_id'   => 'required|exists:author,id',
+                    'author_name' => 'required|exists:author,name',
                ]);
 
                if ($validator ->failed()) {
@@ -126,20 +126,26 @@ class BookController extends Controller
                     'price'       => $request->price,
                     'stock'       => $request->stock,
                     'cover_photo' => $request->cover_photo,
-                    'author_id' => $request->author_id,
+                    'author_name' => $request->author_name,
                ];
 
-               //4. handle image (upload & delete image)
-               if ($request->hasFile('cover_photo')) {
-                    $iamge = $request->filr('cover_photo');
-                    $image->store('books','public');
-
-                    if ($book ->cover_photo) {
-                         Storage::disk('public')->delete('books/' . $book->cover_photo);
+               
+               // 4. handle image (upload & delete image)
+                    if ($request->hasFile('cover_photo')) {
+                        $image = $request->file('cover_photo');
+                    
+                        // UPLOAD BARU
+                        $image->store('books', 'public');
+                    
+                        // HAPUS GAMBAR LAMA JIKA ADA
+                        if ($book->cover_photo) {
+                            Storage::disk('public')->delete('books/' . $book->cover_photo);
+                        }
+                   
+                        // SET GAMBAR BARU KE ARRAY DATA
+                        $data['cover_photo'] = $image->hashName();
                     }
 
-                    $data['cover_photo'] = $image->hasName(); 
-               }
 
 
                //5. update data baru ke data base

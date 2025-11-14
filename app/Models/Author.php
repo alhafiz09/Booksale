@@ -9,7 +9,7 @@ class Author extends Model
 {
     use HasFactory;
 
-    protected $table = 'books';
+    protected $table = 'authors';
 
-    protected $fillable = ['name', 'bio', 'birth_date'];
+    protected $fillable = ['name','bio','birth_date'];
 }
