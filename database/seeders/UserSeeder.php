@@ -21,10 +21,10 @@ class UserSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Customer',
-            'email' => 'customer@example.com',
+            'name'     => 'Customer',
+            'email'    => 'customer@example.com',
             'password' => bcrypt('customer123'),
-            'role' => 'customer'
+            'role'     => 'customer'
         ]);
     }
 }
