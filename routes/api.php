@@ -4,8 +4,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\GenreController;
-use App\Models\Author;
-use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,17 +24,7 @@ Route::middleware(['auth:api'])->group(function () {
         Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
-    });
-
-    // Route::middleware(['role:admin'])->group(function () {
-        
-    // });
-
-    // Route::middleware(['role:admin'])->group(function () {
-       
-    // });
-
-    
+    });    
 });
 
 // Penghubung dengan postman 
