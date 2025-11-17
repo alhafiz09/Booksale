@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Tymon\JWTAuth\Exceptions\JWTException;
+use Tymon\JWTAuth\Facades\JWTAuth;
+
 
 class AuthController extends Controller
 {
@@ -76,5 +79,29 @@ class AuthController extends Controller
             'user'    => auth()->guard('api')->user(),
             'token'   => $token,
         ], 200);
+    }
+
+    public function logout(Request $request)
+    {
+        //Try catch
+        //1. Invalidate token
+
+        //2. Cek dissuccess
+
+        //Catch
+        //1. Cek isFaled
+        try {
+            JWTAuth::invalidate(JWTAuth::getToken());
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Logout successfully!'
+            ], 200);
+        } catch (JWTException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Logout failed!'
+            ], 500);
+        }
     }
 }

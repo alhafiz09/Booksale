@@ -11,5 +11,5 @@ class Author extends Model
 
     protected $table = 'authors';
 
-    protected $fillable = ['name','bio','birth_date'];
+    protected $fillable = ['name', 'bio', 'birth_date'];
 }

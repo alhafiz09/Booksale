@@ -8,6 +8,12 @@ class Book extends Model
 {
     protected $table = 'books';
 
-    protected $fillable = ['title', 'description', 'stock', 'cover_photo', 'price', 'author_name'
-     ];
+    protected $fillable = [
+        'title',
+        'description',
+        'stock',
+        'cover_photo',
+        'price',
+        'author_name'
+    ];
 }
